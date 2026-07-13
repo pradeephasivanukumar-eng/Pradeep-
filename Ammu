@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Angel 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#ff9acb,#ffd8ec,#fff5f7);display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
+.container{width:100%;height:100%;display:flex;justify-content:center;align-items:center;flex-direction:column;}
+.card{background:white;width:90%;max-width:430px;padding:30px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.2);text-align:center;animation:slideIn 0.8s ease-out;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-50px);}to{opacity:1;transform:translateY(0);}}
+h1,h2{color:#ff3b8d;margin:15px 0;animation:heartbeat 1s infinite;}
+h1{font-size:28px;}
+h2{font-size:24px;}
+p{color:#333;margin:10px 0;line-height:1.6;}
+button{padding:12px 25px;margin:10px;font-size:16px;border:none;border-radius:30px;cursor:pointer;transition:.3s;font-weight:bold;}
+.yes{background:#ff4d94;color:white;box-shadow:0 4px 15px rgba(255,77,148,0.4);}
+.no{background:#ddd;position:relative;}
+button:hover{transform:scale(1.08);box-shadow:0 6px 20px rgba(0,0,0,0.3);}
+button:active{transform:scale(0.95);}
+@keyframes heartbeat{0%,100%{transform:scale(1);}25%{transform:scale(1.05);}50%{transform:scale(1);}}
+.confetti-container{position:fixed;width:100%;height:100%;top:0;left:0;pointer-events:none;display:none;}
+.confetti{position:absolute;font-size:25px;animation:fall 3s linear infinite;}
+@keyframes fall{0%{transform:translateY(-100vh) rotateZ(0deg);opacity:1;}100%{transform:translateY(100vh) rotateZ(360deg);opacity:0;}}
+.heart{position:fixed;pointer-events:none;font-size:30px;animation:float-up 4s ease-in infinite;}
+@keyframes float-up{0%{transform:translateY(0) translateX(0);opacity:1;}100%{transform:translateY(-100vh) translateX(100px);opacity:0;}}
+.music-control{position:fixed;top:20px;right:20px;z-index:1000;}
+.music-btn{width:50px;height:50px;border-radius:50%;background:#ff4d94;color:white;border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 15px rgba(255,77,148,0.4);transition:.3s;display:flex;align-items:center;justify-content:center;}
+.music-btn:hover{transform:scale(1.1);}
+.music-btn.muted{background:#ddd;color:#333;}
+.emoji-rain{position:fixed;width:100%;height:100%;top:0;left:0;pointer-events:none;display:none;}
+.emoji{position:absolute;font-size:40px;animation:rain 5s linear infinite;}
+@keyframes rain{0%{transform:translateY(-100px) translateX(0);}100%{transform:translateY(100vh) translateX(50px);}}
+@media(max-width:600px){.card{max-width:100%;padding:20px;}h1{font-size:24px;}h2{font-size:20px;}button{padding:10px 20px;font-size:14px;}}
+</style>
+</head>
+<body>
+<div class="music-control"><button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔊</button></div>
+<div class="container">
+<div class="card">
+<div id="page">
+<h1>🐥 Happiest Birthday My Angel 🧿💗</h1>
+<p>Someone has prepared a tiny surprise only for you... 💝</p>
+<button class="yes" onclick="q1()">Open Surprise 🎁</button>
+</div>
+</div>
+</div>
+<div class="confetti-container" id="confettiContainer"></div>
+<div class="emoji-rain" id="emojiRain"></div>
+<audio id="bgMusic" loop preload="auto">
+<source src="https://assets.mixkit.co/active_storage/sfx/2712/2712-preview.mp3" type="audio/mpeg">
+</audio>
+<audio id="celebrateMusic" preload="auto">
+<source src="https://assets.mixkit.co/active_storage/sfx/2809/2809-preview.mp3" type="audio/mpeg">
+</audio>
+<audio id="hoverSound" preload="auto">
+<source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+</audio>
+<script>
+const page=document.getElementById("page");
+const bgMusic=document.getElementById("bgMusic");
+const celebrateMusic=document.getElementById("celebrateMusic");
+const hoverSound=document.getElementById("hoverSound");
+const musicBtn=document.getElementById("musicBtn");
+let isMuted=false;
+document.addEventListener('click',function(){if(bgMusic.paused){bgMusic.play().catch(e=>console.log("Music autoplay prevented"));}},{once:true});
+function toggleMusic(){isMuted=!isMuted;if(isMuted){bgMusic.pause();musicBtn.classList.add('muted');musicBtn.textContent='🔇';}else{bgMusic.play();musicBtn.classList.remove('muted');musicBtn.textContent='🔊';}}
+function playSound(audio){if(!isMuted){audio.currentTime=0;audio.play().catch(e=>console.log("Sound play prevented"));}}
+function createConfetti(){const container=document.getElementById('confettiContainer');container.style.display='block';const emojis=['🎉','🎊','🎂','💖','✨','🎈','🥳','🎁','💞','🌹','💐','🎀','⭐','💫','🎯'];for(let i=0;i<50;i++){const confetti=document.createElement('div');confetti.classList.add('confetti');confetti.textContent=emojis[Math.floor(Math.random()*emojis.length)];confetti.style.left=Math.random()*100+'%';confetti.style.animationDelay=Math.random()*0.5+'s';confetti.style.animationDuration=(2+Math.random()*1)+'s';container.appendChild(confetti);}setTimeout(()=>{container.innerHTML='';container.style.display='none';},3500);}
+function createFloatingHearts(){const emojis=['❤️','💖','💝','💗','💕'];for(let i=0;i<15;i++){const heart=document.createElement('div');heart.classList.add('heart');heart.textContent=emojis[Math.floor(Math.random()*emojis.length)];heart.style.left=Math.random()*100+'%';heart.style.bottom='0';heart.style.animationDelay=Math.random()*0.3+'s';document.body.appendChild(heart);}setTimeout(()=>{document.querySelectorAll('.heart').forEach(h=>h.remove());},4500);}
+function createEmojiRain(){const container=document.getElementById('emojiRain');container.style.display='block';const emojis=['🎂','🧁','🍰','🎈','🎉','💝','💖','✨','🌟','🥳'];for(let i=0;i<30;i++){const emoji=document.createElement('div');emoji.classList.add('emoji');emoji.textContent=emojis[Math.floor(Math.random()*emojis.length)];emoji.style.left=Math.random()*100+'%';emoji.style.top='-50px';emoji.style.animationDelay=Math.random()*0.5+'s';emoji.style.opacity=(0.5+Math.random()*0.5);container.appendChild(emoji);}setTimeout(()=>{container.innerHTML='';container.style.display='none';},5500);}
+function q1(){playSound(hoverSound);page.innerHTML=`<h2>Question 1 ❤️</h2><p>Do you like me? 🥺👉👈</p><button class="yes" onclick="q2()">Yes 💖</button><button class="no" id="noBtn">No 🙈</button>`;let no=document.getElementById("noBtn");no.onmouseover=function(){playSound(hoverSound);this.style.position="absolute";this.style.left=Math.random()*220+"px";this.style.top=Math.random()*220+"px";}}
+function q2(){playSound(hoverSound);createFloatingHearts();page.innerHTML=`<h2>😊 Question 2</h2><p>Are you happy baby?</p><button class="yes" onclick="q3()">Yes 😍</button><button class="yes" onclick="q3()">Getting Happy ❤️</button>`;}
+function q3(){playSound(hoverSound);createFloatingHearts();page.innerHTML=`<h2>🌸 Question 3</h2><p>You should be happy today because...</p><button class="yes" onclick="q4()">Of Course 💗</button><button class="yes" onclick="q4()">Always 🥰</button>`;}
+function q4(){playSound(hoverSound);createFloatingHearts();page.innerHTML=`<h2>🎁 Final Question</h2><p>Are you ready for your birthday surprise?</p><button class="yes" onclick="loading()">YESSS!! 🤩</button>`;}
+function loading(){playSound(hoverSound);page.innerHTML=`<h2>⏳</h2><h3>Loading your surprise...</h3><p id="loadPercent">10%</p>`;let percent=10;let timer=setInterval(function(){percent+=10;document.getElementById("loadPercent").textContent=percent+'%';if(percent>=100){clearInterval(timer);playSound(celebrateMusic);createConfetti();createFloatingHearts();createEmojiRain();page.innerHTML=`<h1>🎂 Happiest Birthday My Ammu 🧿💖</h1><h2>💞 You made my memories more beautiful, just like you are... 😉❤️</h2><p>May your smile never fade 😊<br><br>May every dream of yours come true 🌸<br><br>May today bring you endless happiness, laughter and love. 💝<br><br>Thank you for being such a wonderful person. 🫶<br><br>Stay happy... Stay blessed... Stay my favourite person forever. ❤️<br><br>You deserve all the happiness in the world. I'm so grateful to have you in my life. 💕</p><h2>🥳 Enjoy Your Special Day 🎂🎈✨</h2><button class="yes" onclick="location.reload()">Restart 🔄</button>`;}},400);}
+</script>
+</body>
+</html>
